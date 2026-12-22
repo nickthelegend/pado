@@ -92,12 +92,15 @@ export function screen(html: string) {
   roots.innerHTML = html
   scrollTo(0, 0)
 }
-export function title(enter: () => void, network: string) {
-  screen(`<section class="hero16"><div class="heroHead16">${network}</div>
-  <div class="heroBody16"><div class="kicker15">${import.meta.env.VITE_PADO_DEMO === '1' ? 'Ride the market　 /　 Solana Blitz' : 'Action sports　 /　 Live markets'}</div><h1><img src="/pado.svg" alt="PADO"></h1>
-  <button class="cta15" id="enter16">Press start <span>↗</span></button></div>
+export function title(enter: () => void, network: string, guest?: () => void) {
+  const demo = import.meta.env.VITE_PADO_DEMO === '1'
+  screen(`<section class="hero16"><div class="heroHead16">${network}${demo ? '<a class="watch-film" href="/demo/">Watch demo ↗</a>' : ''}</div>
+  <div class="heroBody16"><div class="kicker15">${demo ? 'Ride the market　 /　 Solana Blitz' : 'Action sports　 /　 Live markets'}</div><h1><img src="/pado.svg" alt="PADO"></h1>
+  <div class="entry-actions"><button class="cta15" id="enter16">${demo ? 'Connect wallet' : 'Press start'} <span>↗</span></button>${guest ? '<button id="guest-ride">Play as guest</button>' : ''}</div>
+  ${guest ? '<p class="entry-info">Claim test pUSD and publish rides on Solana devnet, or practice as a guest.</p>' : ''}</div>
   <footer>01　 /　 NORTH FACE <span>AVALANCHE　 ·　 3,680 M</span></footer></section>`)
   el('enter16').onclick = enter
+  if (guest) el('guest-ride').onclick = guest
 }
 export function mainMenu(nav: string, ride: (paper: boolean) => void, records: () => void, back: () => void) {
   screen(
@@ -110,6 +113,7 @@ export function mainMenu(nav: string, ride: (paper: boolean) => void, records: (
   )
   el('profile16').textContent = garage.name + '　/　Rank ' + rank()
   if (import.meta.env.VITE_PADO_DEMO === '1') {
+    el('practice16').textContent = 'Ride'
     el('ride16').hidden = true
     el('ride16').style.display = 'none'
     const links = roots.querySelectorAll<HTMLAnchorElement>('.menu16 a')
@@ -227,6 +231,7 @@ function settings(nav: string, back: () => void) {
 function menuInput() {
   const pad = Array.from(navigator.getGamepads?.() ?? []).find(Boolean)
   const next = pad?.buttons.reduce((m, b, i) => (b.pressed ? m | (1 << i) : m), 0) ?? 0
+  if (document.querySelector('#rider-wallet[open]')) return void requestAnimationFrame(menuInput)
   if (next & ~mask && !el('clock15')) padMenu(roots, next & ~mask, () => el('back15')?.click())
   if (next & ~mask && el('pauseMenu16'))
     padMenu(el('pauseMenu16'), next & ~mask & ~512, () => el('resume16')?.click())
@@ -235,6 +240,7 @@ function menuInput() {
 }
 requestAnimationFrame(menuInput)
 window.addEventListener('keydown', (e) => {
+  if (document.querySelector('#rider-wallet[open]')) return
   if (e.repeat || e.defaultPrevented || el('clock15') || (e.target as Element)?.matches?.('input,select'))
     return
   if (e.code === 'Escape') el('back15')?.click()

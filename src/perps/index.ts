@@ -1,4 +1,5 @@
 import '../style.css'
+import { walletGate, requireRider, riderAddress, connectedRider } from './rider-wallet'
 import './perps.css'
 import './game.css'
 import {
@@ -69,7 +70,7 @@ const mark = () => marks.at(-1)?.price ?? tape.five.at(-1)!.c
 let video: ReturnType<typeof recordRide> | undefined
 const recordByDefault = new URLSearchParams(location.search).has('recordRide')
 let wantsVideo = recordByDefault
-const reportsKey = 'pado.reports16'
+const reportsKey = () => demo && riderAddress() ? 'pado.reports16.' + riderAddress() : 'pado.reports16'
 function reset() {
   video?.finish()
   video = undefined
@@ -124,8 +125,19 @@ const badge = () =>
       : real
         ? '<span class="warn15">REAL MONEY</span>'
         : '<span class="fork15">TRADING OFF</span>'
+let openWallet: () => void
+function mountArena(container: Element, result?: Result) {
+  const adapter = connectedRider()
+  if (!adapter) return
+  void import('./arena-panel').then(({ arenaPanel }) => {
+    if (container.isConnected && adapter === connectedRider()) arenaPanel(container as HTMLElement, adapter, result)
+  }).catch(() => notice('Devnet panel unavailable. Reload to retry.'))
+}
+const riderChip = () => demo && riderAddress()
+  ? `<button id="disconnect-rider" type="button" title="Disconnect wallet" aria-label="Disconnect wallet ${short(riderAddress())}">● ${riderAddress().slice(0,4)}…${riderAddress().slice(-4)}　⏻</button>`
+  : ''
 const nav = (step: string, chip = badge()) =>
-  `<nav><a href="/" class="logo"><img src="/pado.svg" alt="PADO" class="word18"></a><b>PERPS　 /　${step}</b>${chip}</nav>`
+  `<nav><a href="/" class="logo"><img src="/pado.svg" alt="PADO" class="word18"></a><b>PERPS　 /　${step}</b>${riderChip()}${chip}</nav>`
 const notice = (message: string) => {
   const n = el('notice15')
   if (n) n.textContent = message
@@ -159,13 +171,18 @@ async function home(again = false) {
   } else menu()
 }
 function landing() {
+  if (demo && !requireRider()) return
   scrollTo(0, 0)
   roots.innerHTML =
     nav('01　WORLD') +
     `<section class="stage15"><button id="back15">← Menu</button><div class="kicker15">60 SECONDS　 /　 12 GATES</div>
  <h1>Pick your world<em>.</em></h1><p>Steer left to short, right to buy. Ride through the middle to hold.</p>
  <div class="worlds15">${modes.map((m, i) => `<button class="card" data-world="${i}"><span class="art"><img src="/preview-${m}.jpg" alt=""></span><div class="index">0${i + 1}</div><div><small>${['Snowboard', 'Mountain bike', 'Enduro'][i]}</small><h2>${m} ↗</h2></div></button>`).join('')}</div>
- <p>${paper ? 'Play money only　 ·　 No wallet required' : cfg.fork ? 'Local validator  ·  Throwaway player  ·  No real funds' : 'Mainnet orders require the REAL MONEY switch and a connected wallet.'}</p></section>`
+ <p>${demo ? (riderAddress() ? 'Simulated trades on recorded SOL prices' : 'Guest ride　 ·　 Simulated trades　 <button id="join-arena">Connect wallet ↗</button>') : paper ? 'Practice　 ·　 Simulated trades' : cfg.fork ? 'Local validator  ·  Throwaway player  ·  No real funds' : 'Mainnet orders require the REAL MONEY switch and a connected wallet.'}</p></section>`
+  if (demo) {
+    if (riderAddress()) mountArena(roots.querySelector('.stage15')!)
+    else el('join-arena').onclick = openWallet
+  }
   el('back15').onclick = menu
   roots.querySelectorAll<HTMLButtonElement>('[data-world]').forEach(
     (b) =>
@@ -184,6 +201,7 @@ function spark(nums: number[], change: number) {
   return `<svg aria-label="24-hour Phoenix mark chart" viewBox="0 0 130 37" class="${cls(change)}"><polyline fill="none" stroke="currentColor" stroke-width="2.2" points="${points.join(' ')}"/></svg>`
 }
 async function picker() {
+  if (demo && !requireRider()) return
   if (demo) {
     paper = offline = true
     market = historical
@@ -259,6 +277,7 @@ async function picker() {
   await update()
 }
 async function ticket() {
+  if (demo && !requireRider()) return
   scrollTo(0, 0)
   real = false
   const m = market,
@@ -273,7 +292,7 @@ async function ticket() {
    sim
      ? `<p>Jupiter only accepts mainnet orders through its execute relay. ${cfg.jupiter ? 'SOL passed unsigned simulation on the fork and mainnet.' : 'The SOL simulation has no verified result.'} No order was submitted.</p>`
      : `
- <div class="field15"><strong>Margin · USDC</strong><div class="presets15">${[10, 25, 50].map((n) => `<button data-usd="${n}" aria-pressed="${margin === n}">$${n}</button>`).join('')}</div></div>
+ <div class="field15"><strong>Margin · ${paper ? 'pUSD' : 'USDC'}</strong><div class="presets15">${[10, 25, 50].map((n) => `<button data-usd="${n}" aria-pressed="${margin === n}">$${n}</button>`).join('')}</div></div>
  <label class="field15"><strong>Leverage cap <output id="lev15">${leverage}×</output></strong><input id="slider15" type="range" min="1" max="${Math.floor(m.max)}" step="1" value="${leverage}"><span>1× <span style="float:right">${m.max}× venue max</span></span></label>
  <p id="exposure15"></p><div class="account15"><b>Ride wallet</b><code id="address15">Generating…</code><p>One signature funds margin and 0.02 SOL. ${j ? 'Jupiter needs at least $10 to open.' : 'Phoenix keeps trader rent of about 0.0084 SOL.'} The browser can trade this balance until withdrawal. Keep this tab open.</p></div>
  ${cfg.fork ? '' : `<div class="danger15"><b>REAL MONEY</b><p>Leveraged trading can lose your entire margin. Gates send orders automatically. Closing may fail. Only fund what you can lose.</p><label><input type="checkbox" id="real15" ${cfg.live ? '' : 'disabled'}> ${cfg.live ? 'Enable mainnet with Phantom' : 'Mainnet is disabled by the operator'}</label></div>`}
@@ -291,7 +310,7 @@ async function ticket() {
       '<b>Practice balance</b><p>' +
       (offline ? 'Recorded SOL · 21 Dec 2026 · No fees' : 'Live Phoenix marks · Estimated taker fees') +
       ' · No signing or transfers.</p>'
-    el('fund15').textContent = 'Start practice →'
+    el('fund15').textContent = demo ? 'Start ride →' : 'Start practice →'
   }
   if (sim) return
   const capture = el('recordRide') as HTMLInputElement
@@ -429,6 +448,7 @@ async function ticket() {
   }
 }
 async function startPractice() {
+  if (demo && !requireRider()) return
   stopMenu()
   audio.start()
   try {
@@ -586,11 +606,13 @@ function gate(lane: number) {
   })
 }
 async function start() {
+  if (demo && !requireRider()) return
   scrollTo(0, 0)
   const run = ride!
   run.update(tape, position)
   world.draw(0)
   await countdown(run, badge())
+  if (demo && !requireRider()) return
   stopToast = hud(run, badge(), market.symbol, market.venue, paper, (why) => void finish(why))
   chart = panel(market.symbol)
   if (!paper && market.venue === 'Phoenix') {
@@ -815,7 +837,7 @@ type Result = ReturnType<typeof resultData>
 type Stored = { result: Result; tape: Tape }
 function historyRows(): Stored[] {
   try {
-    return JSON.parse(localStorage.getItem(reportsKey) ?? '[]')
+    return JSON.parse(localStorage.getItem(reportsKey()) ?? '[]')
   } catch {
     return []
   }
@@ -854,7 +876,7 @@ async function results(end: Balance, rent: number) {
   const archive = { marks: tape.marks, five: tape.five.slice(-80), minute: tape.minute.slice(-48), source: tape.source }
   try {
     localStorage.setItem(
-      reportsKey,
+      reportsKey(),
       JSON.stringify([{ result: data, tape: archive }, ...historyRows()].slice(0, 30)),
     )
   } catch {
@@ -931,7 +953,7 @@ function showReport(data: Result, tape: Tape, past: boolean) {
  <h1 class="${cls(net)}">${net > 0 ? '+' : ''}${cash(net, 6)} <small>${pct.toFixed(3)}%</small></h1></div>
  <div><b>Realised PnL · ${paper ? 'pUSD' : 'USDC'}</b><p>Ride ${score.riding}　 /　 Read ${score.read}　 /　 ${data.world}　 /　 Style ${data.style}</p></div><div class="again16"><a href="/perps" id="again16">Ride again ↗</a><button id="menu16">Menu</button></div></div>
  <div class="results15"><div class="graph15">${chartHTML}</div>
- <div class="metrics15">${metric('Last entry', cash(lastOpen.entry, 4))}${metric('Exit', exit ? cash(exit, 4) : '—')}${metric('Margin funded', cash(margin, 2))}${metric('Last exposure / cap', ((lastOpen.value ?? lastOpen.notional ?? 0) / margin).toFixed(2) + '× / ' + leverage + '×')}${metric('Peak unrealised', Number.isFinite(peak) ? cash(peak, 6) : '—')}${metric('Worst unrealised', Number.isFinite(worst) ? cash(worst, 6) : '—')}${metric('Last liquidation', cash(lastOpen.liquidation, 3))}${metric('Threshold hit', confirmedLiquidation ? 'Yes' : 'Not observed')}${metric('Funding paid', funding == null ? '—' : cash(funding, 6))}${metric(
+ <div class="metrics15">${metric('Last entry', cash(lastOpen.entry, 4))}${metric('Exit', exit ? cash(exit, 4) : '—')}${metric(paper ? 'Practice margin' : 'Margin funded', cash(margin, 2))}${metric('Last exposure / cap', ((lastOpen.value ?? lastOpen.notional ?? 0) / margin).toFixed(2) + '× / ' + leverage + '×')}${metric('Peak unrealised', Number.isFinite(peak) ? cash(peak, 6) : '—')}${metric('Worst unrealised', Number.isFinite(worst) ? cash(worst, 6) : '—')}${metric('Last liquidation', cash(lastOpen.liquidation, 3))}${metric('Threshold hit', confirmedLiquidation ? 'Yes' : 'Not observed')}${metric('Funding paid', funding == null ? '—' : cash(funding, 6))}${metric(
    'Trading fees',
    cash(
      fills.reduce((s, r) => s + r.fill!.fee, 0),
@@ -942,11 +964,16 @@ function showReport(data: Result, tape: Tape, past: boolean) {
  ${fills.map((r, i) => `<tr><td>${i + 1}　${clock(fillTime(r))}${r.clock === 'confirmation' ? '*' : ''}</td><td class="${cls(r.fill!.side === 'BUY' ? 1 : -1)}">${r.op === 'close' ? 'CLOSE · ' : ''}${r.fill!.side}</td><td>${cash(r.fill!.price, 5)}</td><td>${r.fill!.size}</td><td>${cash(r.fill!.fee, 6)}</td><td>${r.ms} ms</td><td>${paper ? 'Practice' : sigLink(r.sig, data.fork)}</td></tr>`).join('')}
  </tbody></table></div>${fills.some((r) => r.clock === 'confirmation') ? '<small>* Observed confirmation time. Block time unavailable.</small>' : ''}<p id="notice15"></p>${
    paper
-     ? '<p>Play money only. No funds moved.</p>'
+     ? '<p>Simulated positions. No exchange orders submitted.</p>'
      : `<h3>Ride wallet　 /　 ${short(data.authority)}</h3>
  <p>Start ${cash(startBalance!.units / 1e6, 2)} + ${startBalance!.lamports / 1e9} SOL　→　Returned ${cash(returned / 1e6, 6)} USDC to ${short(data.player)}　→　End $0 + 0 SOL</p>
  <div class="ledger15">${log.map((r) => `<span>${r.op} ${r.error ? 'failed ' : ''}${sigLink(r.sig, data.fork)}</span>`).join('')}</div>`
  }</section>`
+  if (demo && data.paper && riderAddress()) {
+    const slot = document.createElement('div')
+    roots.querySelector('.title15')!.after(slot)
+    mountArena(slot, data)
+  }
   notice(failures.join(' · '))
   chart = panel(market.symbol, started)
   chart.update(tape, lastOpen, log)
@@ -995,7 +1022,8 @@ async function init() {
   if (demo) {
     cfg = { fork: false, live: false, genesis: '', player: '', jupiter: false }
     await mountain()
-    title(landing, badge())
+    openWallet = walletGate(landing)
+    title(openWallet, badge(), landing)
     return
   }
   progress('Checking ride wallet', 8)

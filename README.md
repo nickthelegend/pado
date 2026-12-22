@@ -2,7 +2,16 @@
 
 [Play in your browser](https://pado-ride-blitz.vercel.app/) · [Watch the three-minute pitch and demo](https://pado-ride-blitz.vercel.app/demo/) · [Verify the settlement](https://explorer.solana.com/tx/5ZNPFtDoyVHBwm5d5xcGcPo6ySnkwA4wXp1yYUXNGS9XfQUJy1RE6JS5mHgw5r9c5qjdCRsvyLuAbfswxiY1pNGx?cluster=devnet)
 
-The chart is your downhill course. Carve left to short, right to buy, or take the middle lane to hold. A crash forces an exit. Choose a snowboard, mountain bike or enduro motorcycle. The public demo runs on recorded SOL marks with play money and needs no wallet.
+The chart is your downhill course. Carve left to short, right to buy, or take the middle lane to hold. A crash forces an exit. Choose a snowboard, mountain bike or enduro motorcycle. Play as a guest or connect a Solana wallet. Both modes use recorded SOL prices and simulated positions. Guests can ride immediately.
+
+### Wallet mode
+
+Choose **Connect wallet** with your wallet set to Solana devnet. Your address separates ride records on this device. Each of the following actions requires explicit wallet approval and test SOL for fees. First-time account setup also needs devnet rent. [Get test SOL](https://faucet.solana.com/).
+
+- **Register & claim** on the world screen creates your Pado Arena player and vault if needed and claims 1,000 test pUSD once per UTC day. These tokens stay separate from the simulated ride balance.
+- **Publish ride** on the ride report writes a public signed Solana memo with your score, course, time, simulated fill count and PnL. This is a self-reported result, separate from ranked MagicBlock heat settlement. Use the Explorer link to check confirmation.
+
+The web demo does not place mainnet orders.
 
 ![Pado gameplay](public/demo/ride.jpg)
 
