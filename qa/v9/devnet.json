@@ -1,0 +1,268 @@
+{
+  "owner": "B2eArPdYPXKfE97VMypCdrZ2Tv3isNHoHZT467L3nfq6",
+  "treasury": "9nXVLakWwxkaeaeZGvVrBsQ7kXCUWMx1XW4zNxsfiQaX",
+  "usdc": [],
+  "initialWallet": 30392850,
+  "initialDeployer": 1515099525,
+  "issuance": 76624250,
+  "transactions": [
+    {
+      "stage": "fund",
+      "amount": 21364319,
+      "rent": 0,
+      "fee": 5000,
+      "signature": "2aHb1tzmBZRUpGSJxuadA5xyNng37EqkXjxnFA3a2FcxUTVJ6JDY8irkR2S7SuL2F1Gw1FwkWhKyLec8QYbq2HrB"
+    },
+    {
+      "stage": "purchase",
+      "amount": 49661069,
+      "rent": 798250,
+      "fee": 10000,
+      "signature": "5QnF4rMhx2cqvKksXpFWfuE6sdySTbNNJK6zCrVip4tSR4ihvTmcqc6piUTaaFogFdLUNEoGmi9SXHLobreogbSw"
+    },
+    {
+      "stage": "resale",
+      "amount": 100000,
+      "rent": 798250,
+      "fee": 10000,
+      "signature": "4T3jyLvDCbfFNpHrBm93uMqM8xtUs37qcwn6reBNErtNanvigUWZ3uLbz3SqwMpgcKrXpPqiFTLiTFCWiNNEqua8"
+    }
+  ],
+  "oracle": {
+    "coin": "SOL",
+    "id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+    "address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "shard": 0,
+    "price": 60.20812884,
+    "confidence": 0.03187116,
+    "published": 1797698178,
+    "age": 16,
+    "enabled": true,
+    "reason": null
+  },
+  "received": {
+    "id": "a8",
+    "mint": "VnuQbviSvAWFVayyhANMhg83C2PhGfGrhg3gPWHZzq6",
+    "account": "3to5qrV7zUbbrWKJN8kLmRqLaRwVxBqFyotec5c4Lb2Y",
+    "amount": 950000
+  },
+  "withheld": 50000,
+  "totalGross": 149371138,
+  "after": {
+    "deployer": 1466667025,
+    "wallet": 579600
+  },
+  "meta": {
+    "updateAuthority": "5eh8voT9oBaFGF5dpvo45UG1zh7PJtE51t9bxDtKCH9R",
+    "mint": "VnuQbviSvAWFVayyhANMhg83C2PhGfGrhg3gPWHZzq6",
+    "name": "Aurora",
+    "symbol": "PADO",
+    "uri": "http://localhost:5180/kit/a8.webp",
+    "additionalMetadata": [
+      [
+        "rider",
+        "Avalanche"
+      ],
+      [
+        "slot",
+        "Skin"
+      ],
+      [
+        "rarity",
+        "Epic"
+      ],
+      [
+        "season",
+        "01"
+      ]
+    ]
+  },
+  "rentAndFees": 78245750,
+  "finalized": [
+    {
+      "signature": "2YChTeoxZ78yFRvDmBHs7dzTQzDo3W36i7nGhnywya8XgPG6s7oDoiFmhQ6RvAcDhsH16FdhyHZrdcnpazVvYkjD",
+      "slot": 534842675
+    },
+    {
+      "signature": "M2yYme1Zwj2jF4S2s59ZwsbctQVvghfLN1DCcNpZcoEacWuGUXFTxMgp6j2ZRG5rsmuR2Kh3S6RyN5vgfGe2A9V",
+      "slot": 534842679
+    },
+    {
+      "signature": "2TMxjMZsCzQspUt45pdFKQsYR8VdoDTNe9h3ci93esgv83oAP9ooer2p1wUHQW1LCkQRDJg57kMmnTa9guoVyEBj",
+      "slot": 534842683
+    },
+    {
+      "signature": "rFSaAsLsdECDmduTKV3zsELteEshve5vyso4PBkCxR3hnF3ky46npm9qF4dnpKLGQ6LK1h4faBwYm2ewXmaVTDy",
+      "slot": 534842687
+    },
+    {
+      "signature": "RqsYuepu8jHXeHP1n5EHLfcYF6MgK6fiQbvdjERTquw7vwf4CjKorBpxBovFfZWf5xGJXeBxQFGUbhCMGN5W6Ry",
+      "slot": 534842692
+    },
+    {
+      "signature": "58tJHLvedZWr8RHFkEbpzFackobCzW1qjCtko4dtUNaDHE5G2uWLewGVwePcncDc9XWTsWGdhcuczw9n4szXKUJN",
+      "slot": 534842696
+    },
+    {
+      "signature": "27aepH8tfNZ1XGCAR29jN28Bx1Baqp1pVicp9K1KE3PkfBJWyVEEkm6GA8bERXom8zzTD1WPguH23Zrv8Dh84AFx",
+      "slot": 534842700
+    },
+    {
+      "signature": "49miuBvf25asgYrAckAdfW3RPxmv5CZLW2JQPzdj3e4mJyAhKHZzg7xowxbcdsmcZfTy3PNpkJhgM49HkUNMKi4n",
+      "slot": 534842704
+    },
+    {
+      "signature": "4zr2Xr9gjyzZsF7o8G1DX31p18Rjf6vkhEUSTTHEViifpi8psvps59bofpdy9uptHQ3evzkF3jajo9e6Nz5SjacW",
+      "slot": 534842708
+    },
+    {
+      "signature": "5srY5tDA6TBYtw1FMH7bWDg83JXc1S9yBpCF6wuatwd5wAe6YfuAHPSW6vR1CGA46xdJyqPkxmbggMkoHdHgBUdT",
+      "slot": 534842720
+    },
+    {
+      "signature": "dykK67B5AWBFybCG9YBfUD9F5Jku2buFB9Cgzp9Appfxy2dLVJTxD6sqhDsraKyABLAwdbp4ctyAsiQyw9yunjH",
+      "slot": 534842726
+    },
+    {
+      "signature": "4y3BBLRN49kzVMexBoKGZRMFshV56NfJ6ztFFSm6n9CgSvXPBvnHxd8XDqXpfpBkBnseZixEWcpiGd6j9cnWdNpZ",
+      "slot": 534842731
+    },
+    {
+      "signature": "5fF7vLcWPCuvWwhgMfJCGwnxpJoovecGigysJu9LYwxNbi6nCPGmPTGtvbxpNWpdZgryQyLBjt5R6885SnD2Mn25",
+      "slot": 534842743
+    },
+    {
+      "signature": "3EA6o8MQuVdWdPCNDXiyS6BsXcMoP6jjJGFXeTG8gzKnzwpGXZk8DKqZnqsYLqQrXSP1HSHp14cjZirK3jxncoZe",
+      "slot": 534842748
+    },
+    {
+      "signature": "5k2o2e7NSFAXT4SEfLJQHCXHcNd9vXko2zp1riSbACtzXVmKu7Jt5tvJZ2rLnsJo5SNrnyNrkzHxBDgyfJ6HN7oT",
+      "slot": 534842876
+    },
+    {
+      "signature": "64PGYXFgZAsHa3D3brTinpqK9dYGMTbG2FpmLD7hqeVBGaS93tWGNmqKnw28wXKTsB1wh5vZqJZqyjrrVxZyzrP1",
+      "slot": 534842891
+    },
+    {
+      "signature": "5guCFHUrCfW1D2x367pjs5MDWL9RVpSCgajxq35Kena6g4mW4dhxqyW8nNvvfydAQpXGCMLWP2R33enS5yF7gnLm",
+      "slot": 534842906
+    },
+    {
+      "signature": "4M96HVd2Zv2i1zeoAcZWxx7v2LcgXTim23t4YDFmJ2ReJLb6AbodeUNDwEUS6ur2mpyEUebmufiPDwxwBXVGCTtc",
+      "slot": 534842920
+    },
+    {
+      "signature": "59urXnxmsgQhGCYAH5Wn92cwmsoZV2H191ft1gsAp7aDFqjp7tjfd8tHj2iK9YXsECJaKEFT55fMPk6JKDD1QrTi",
+      "slot": 534842934
+    },
+    {
+      "signature": "BXt3F3SrAfn1isfTH1YX1MZAXzafPnK9suYMfQrbDj3JEaiQq4EZ9oLP8d7P1izKVygMVVvAAj69etC9UBUnqGe",
+      "slot": 534842948
+    },
+    {
+      "signature": "4qdn95SkApUKwtYb278gAUq2YhB7JvjvzQMXi52DB9brCcWEJoWfghozSW3afps79S5CaHrj1fZQEtZL7NrctdNk",
+      "slot": 534842962
+    },
+    {
+      "signature": "m2KD1XMnbb4hj2974C1jjeALmFMd2AcX3swHDstMEfnTebNb2cRZWC6HTPUNDZ1BuE83B2DcVqiw6cCfG8hQy9W",
+      "slot": 534842976
+    },
+    {
+      "signature": "tsNqR4pWqBi3jCPU1PdfVZ8d2ZapxESqWNSjwfyQawuCE34tg4YQWhKxBtStkX4i7mFFrZ1ZdA69dQFU5JrE7P3",
+      "slot": 534842990
+    },
+    {
+      "signature": "58gsXEJMViYbuGJoZbTzBPqepARM791U4ks2R4297eBVC325FwUk2QmoF2QxJhny1wsrYcWdpALVX4aJKE63sCUM",
+      "slot": 534843005
+    },
+    {
+      "signature": "4yvHc52F9FoHRaDbMKxqN1Viv4LiiDnfdyjBkJv4NKjtmtmzsLwhoVm8QVfYdSq4Tq92ec5JM49TQ3MJ6S7X6suE",
+      "slot": 534843020
+    },
+    {
+      "signature": "eC3p5C5CVvMJ4cK7gB6iRYkzkFF5Ujne5qpr2edu5h453fVxumU5nYLTdTik3tTBAyddHU6Xp4chfPMMe38QGLT",
+      "slot": 534843033
+    },
+    {
+      "signature": "2cSuX6LXDF6kMR6GKMTNWUDebFBnB4wUQPrgHaqE94XfQa1Vkmi1z61QYoEZLGzuNmjrxtKU1apGxTcYStXifTbj",
+      "slot": 534843052
+    },
+    {
+      "signature": "59jA4aCDZbhNPCw34tnBtbWcF3Q9HwS6wYo1GLvMTftA6rXWJX3WvVF4aH5R94W67RZ3CjuFcK23mhcPSGiy9wHi",
+      "slot": 534843066
+    },
+    {
+      "signature": "59DpYvjPRDrvboT1Yvajkmvgkh9r7Eitjb2xqBBZw7p5ATGjRegqpGwTBsUZqErwMfKaqqTgApmwmRYsyzF1fRyE",
+      "slot": 534843080
+    },
+    {
+      "signature": "2yR9BewZVi6ruCPap9eHbTBz1JiHrwTchswhqLswRtG9xaEamSqwLEayHKcZY77z4ddBy5GPWrFaT1aotsQ2Mfr4",
+      "slot": 534843100
+    },
+    {
+      "signature": "LKUYjxaXrVqWGTgrTt1PzPSR644P5XV9d6pkH2sCmBNHJP5GEdSZepAtuQ1Mv2jdB7EdFNWvYH5XNVpNon3Cq2L",
+      "slot": 534843118
+    },
+    {
+      "signature": "4mDBAF2AuR9DC5QnY21ERXsw8rkEx5AJ5M6Zmi8kKT2zy6XUMiVmgcGuRxdQwcUK72XAvpNHsSMFbt4M1xLscSrt",
+      "slot": 534843137
+    },
+    {
+      "signature": "3z9CLgAa5DKA1wgoRa5KFd4Z3t5cFs8jk1xQ9sthWZma6ZtqQsrAL5FqnStDcTfrYMn9Yjx1Df23w9kmN2cCe56w",
+      "slot": 534843151
+    },
+    {
+      "signature": "48diSUaoVqSWbPDdKxo22EWSW6h3NRLvsYPYHU7u2su7XpN8DKGtGvuobdUbqrZK9cyP6JKBbJBb2H2nxeX328w5",
+      "slot": 534843165
+    },
+    {
+      "signature": "1PKoccMF9rhTPyGkQjL11EHHqfuvtDzvkcvNX2hdkvUg3qzby8N1QFEKBqjXYdRWK4EFUonhiGcg7QhrzVK1XG3",
+      "slot": 534843179
+    },
+    {
+      "signature": "31JrJ8Bcewxe41TzTSEZXehVG2va5euGdpXFtAPrPA5zosVwcU8WofJLXd4F6p6g1EoNxcyu2rnyN4iQHYV3r85a",
+      "slot": 534843194
+    },
+    {
+      "signature": "2gaCk8JoEgDzzgyFVrMshsgj8pka85sJGRneNQs1NPxB3K8x6sq18VBTo6cttfwK4KAEQzkdr5cenf4fwzQHxD5z",
+      "slot": 534843209
+    },
+    {
+      "signature": "rUwyhVQmtTazw6Taw8y4HFiECfecwUsK8sN125vZ9EgTypQbVmi2QVNZAtZRt724AkADXiTyyvD34PbHdjDTWuM",
+      "slot": 534843224
+    },
+    {
+      "signature": "5P7S5VzABZ4hPhTLE68typfd9PLGLcVdr56QWjtNWPpiZRJMJxQCajNvNqwrH1Av6bsHncRg6AUSN3D3pBLN2LED",
+      "slot": 534843242
+    },
+    {
+      "signature": "5cpXhnDeNxZy41pg6vZqpgod9yRHbqFExXWvesYzCEpmTiv6rmqpSpvFn41Mq2xUqSev4KwKo5jGbTJkb3YsWr8C",
+      "slot": 534843256
+    },
+    {
+      "signature": "3DnFWdGMAMLzvRzbkzbaytvnCFsjqqg8bQLbKy5NBAzhspffUnNFzQXsa2gizu5Ba6gY8rzq5fDfTFNP8yZ3UCar",
+      "slot": 534843271
+    },
+    {
+      "signature": "DJMUAgXArshCPiVAHjLECRVpC2AawNpBxLGksGmKtLsMxJBxW6DD5vUxf67QJaMgPqgJP2oTTJ8gLJzcYBX5rEr",
+      "slot": 534843284
+    },
+    {
+      "signature": "3VmUFzB2opmKsH3ybMVuHKA8nENUJr1srABvdmUc6KUvS584pHnWE8aJ6hWBsCq3DVCpRR7XvJTwx5yDau4XpnTz",
+      "slot": 534843298
+    },
+    {
+      "signature": "2aHb1tzmBZRUpGSJxuadA5xyNng37EqkXjxnFA3a2FcxUTVJ6JDY8irkR2S7SuL2F1Gw1FwkWhKyLec8QYbq2HrB",
+      "slot": 534843433
+    },
+    {
+      "signature": "5QnF4rMhx2cqvKksXpFWfuE6sdySTbNNJK6zCrVip4tSR4ihvTmcqc6piUTaaFogFdLUNEoGmi9SXHLobreogbSw",
+      "slot": 534843448
+    },
+    {
+      "signature": "4T3jyLvDCbfFNpHrBm93uMqM8xtUs37qcwn6reBNErtNanvigUWZ3uLbz3SqwMpgcKrXpPqiFTLiTFCWiNNEqua8",
+      "slot": 534843464
+    }
+  ],
+  "verifiedAt": "2026-12-19T16:36:48.292Z"
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" class="boot10">
+  <head>
+    <base href="/" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <link rel="icon" type="image/svg+xml" href="/wave.svg" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:title" content="Pado — Ride the market" />
+    <link rel="preload" href="/fonts/barlow-semi-condensed-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fira-sans-500.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      html.boot10 { background: #0b0e11 }
+      .boot10 body { display: none }
+      .boot10::after { content: 'PADO  /  LOADING'; color: #c2ff46; position: fixed; top: 48%; width: 100%; text-align: center; font: 800 22px system-ui }
+    </style>
+    <title>Pado — Ride the Market</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <main id="home">
+      <header>
+        <div class="wrap row">
+          <div class="logo"><img src="./wave.svg" alt="" />PADO</div>
+          <div class="nav row">
+            <button id="connectWallet" aria-label="Connect wallet">
+              <i data-icon="wallet"></i><b>Connect wallet</b>
+            </button>
+            <button id="shopOpen">Shop</button><button id="ladder">Ladder</button><button id="garage">Garage</button
+            ><button id="records"><i data-icon="trophy"></i> <span>Records</span></button
+            ><button data-help><i data-icon="gamepad-2"></i> <span>Controls</span></button
+            ><b class="divider"></b><button data-audio title="Toggle sound"></button
+            ><button data-options title="Settings"><i data-icon="settings"></i></button>
+          </div>
+        </div>
+      </header>
+      <section class="drop" id="drop">
+        <div class="wrap">
+          <div class="eyebrow"><b></b> SOL · 60 SECONDS <button id="guide14" aria-label="How to ride">?</button></div>
+          <h1 id="dropTitle">Ride the chart.</h1>
+          <div class="mode14">
+            <a href="/perps"><b>Perps ↗</b><span>Pick a market and trade from the gates. Local fork by default.</span></a>
+            <a href="/heats"><b>Race ↗</b><span>Live PvP for up to 8 real players on the same chart. Winner takes the trophy.</span></a>
+            <button id="rideNow"><b>Daily ↗</b><span>Ride the same course alone once a day. Compare scores on the leaderboard.</span></button>
+            <button id="practice"><b>Practice →</b><span>Ride alone on a recorded SOL chart with nothing at stake.</span></button>
+          </div>
+          <div id="attemptText"></div>
+          <a id="preview10" href="/heats"><b>Race</b><span>Checking today’s lobbies…</span></a><div id="network10"><span id="drop10">Starting…</span> <a href="/chain">On chain</a></div>
+          <button id="blind11">Blind practice (unranked)</button><div id="rival" hidden></div>
+        </div>
+      </section>
+      <div class="wrap desk">
+        <div class="lobby">
+          <div class="choose row">
+            <div>
+              <div class="eyebrow"><b></b> PRACTICE · RECORDED SOL</div>
+              <h1>Pick your world<em>.</em></h1>
+            </div>
+            <button id="advanced" aria-expanded="false">Pro ＋</button>
+            <div id="selectors" class="row">
+              <div>
+                <small>Market</small>
+                <div class="switch" id="coins"></div>
+              </div>
+              <div>
+                <small>Timeframe</small>
+                <div class="switch" id="periods"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row courses">
+            <div class="switch" id="sessions">
+              <button id="liveRun" class="active">Ride</button><button id="daily">History</button
+              ><button id="legends">Legends</button>
+            </div>
+            <select id="route" aria-label="Downhill course"></select>
+            <select id="legend" aria-label="Chart Run legend" hidden>
+              <option value="2">The Rebound · 10 Oct 2025 · 21 UTC</option>
+              <option value="3">The Cascade · 10 Oct 2025 · 20 UTC</option>
+              <option value="0">5 Aug 2024 · 01 UTC</option>
+              <option value="1">5 Mar 2024 · 19 UTC</option>
+            </select>
+            <button id="event" hidden></button>
+            <span id="courseLabel">Binance candles</span>
+          </div>
+          <section id="cards"></section>
+          <div class="bottom row">
+            <div class="ticker">
+              <div class="row">
+                <span class="live"><b></b>LIVE</span><strong id="pair"></strong><strong class="price"></strong
+                ><span id="change"></span>
+              </div>
+              <div id="source"></div>
+            </div>
+            <div class="quick11">
+              <div id="call11" class="switch"><button data-side="Long" aria-pressed="true">BUY ▲</button><button data-side="Short" aria-pressed="false">SHORT ▼</button></div>
+              <label>Leverage <output id="levLabel">10× · Read up to 226</output><input id="simpleLev" type="range" min="1" max="50" value="10"></label>
+            </div>
+            <button class="primary" id="start">RIDE <i data-icon="arrow-right"></i></button>
+          </div>
+        </div>
+        <div id="dock"><aside id="ticket"></aside></div>
+      </div>
+      <footer>
+        <div class="wrap row">
+          <button id="modeTag"><i data-icon="wallet"></i><b>Practice</b> · 10,000 pUSD</button
+          ><span><kbd>←</kbd><kbd>→</kbd> Select mode <kbd>Enter</kbd> Start run</span>
+        </div>
+      </footer>
+    </main>
+    <section id="hud" hidden>
+      <div id="hudleft">
+        <div class="row">
+          <button id="pause" title="Pause"><i data-icon="pause"></i></button
+          ><button id="camera" title="Camera"><i data-icon="camera"></i></button
+          ><button data-audio title="Toggle sound"></button
+          ><button id="book" title="Order ticket">Tab</button>
+        </div>
+        <div class="metrics"><b id="speed"></b> KM/H</div>
+        <div id="warning" hidden></div>
+      </div>
+
+      <aside id="chart">
+        <div class="row"><strong id="symbol"></strong><span id="pct"></span></div>
+        <div class="price"></div>
+        <canvas id="candles"></canvas>
+        <div id="stamp"></div>
+      </aside>
+      <div id="splitChip" hidden></div><div id="scoreDelta" hidden></div>
+      <div id="choiceValue" hidden></div>
+      <svg id="pulsePath" style="display:none"><path fill="none" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="16 100"/></svg>
+      <button id="exit8" hidden>Bank · X</button><div id="gap8" hidden></div>
+      <div id="gateChips" aria-live="polite" hidden></div>
+      <div id="countdown" hidden></div>
+      <div id="lesson" hidden><span></span><button id="skip">Skip</button></div>
+      <div id="feedback">
+        <div id="toast" hidden></div>
+        <button id="retrySeed" hidden>Retry same run ↻</button>
+      </div>
+      <div class="panel">
+        <div class="row account">
+          <span>pUSD</span><b id="cash"></b
+          ><span id="insurance" role="img"
+            ><svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 2 21 6 20 14 16 19 12 22 8 19 4 14 3 6Z" />
+              <path fill="currentColor" d="M12 6 15 12 12 17 9 12Z" /></svg
+          ></span>
+        </div>
+        <div id="stance"></div><div id="remaining"></div><div id="runScore"></div>
+        <div id="flat">
+          <div class="row">
+            <button id="short"><kbd>S</kbd> ▼ Short</button><button id="long"><kbd>L</kbd> ▲ Long</button>
+          </div>
+          <div id="terms"></div>
+        </div>
+        <div id="trade" class="row">
+          <div id="timer"></div>
+          <div>
+            <small id="dir"></small><strong id="pnl"></strong>
+            <div class="meter">
+              <b>σ</b>
+              <div><i id="needle"></i></div>
+            </div>
+            <button id="add11" hidden>Add</button><button id="quickClose" hidden>CASH OUT</button>
+          </div>
+        </div>
+        <div id="arenaBadge" hidden></div>
+      </div>
+      <button id="cash14" hidden>CASH OUT</button><div id="skillCue" class="skillCue" hidden></div><div class="touch">
+        <div>
+          <button data-key="ArrowLeft" aria-label="Steer left">‹</button
+          ><button data-key="ArrowRight" aria-label="Steer right">›</button>
+        </div>
+        <div>
+          <button data-key="ArrowDown" aria-label="Brake">↓</button
+          ><button data-key="ArrowUp" aria-label="Tuck">↑</button><button data-key="Space">Jump</button><button data-key="KeyT">Trick</button>
+        </div>
+      </div>
+    </section>
+    <div id="error" hidden>Binance market data unavailable. <button id="retry">Retry</button></div>
+    <div id="shade" hidden><section id="dialog" role="dialog" aria-modal="true"></section></div>
+    <div id="txToast" role="status" hidden></div>
+    <div id="challengeProof" hidden></div>
+    <div id="dev"></div>
+    <script type="module" src="/src/entry.ts"></script>
+  </body>
+</html>

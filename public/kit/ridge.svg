@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice">
+<defs>
+<pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5"><circle r="1" fill="white" opacity=".19"/></pattern>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(32)"><path d="M0 0V8" stroke="#fff" opacity=".22" stroke-width="2"/></pattern>
+</defs>
+<circle cx="728" cy="225" r="208" fill="#fff" opacity=".18"/>
+<circle cx="728" cy="225" r="218" stroke="#fff" stroke-opacity=".34" fill="none"/>
+<path fill="url(#dots)" d="M0 0H1000V500H0z"/>
+<path fill="#221e20" opacity=".28" d="M0 303L70 230 127 245 184 175 227 201 261 183 390 283 446 238 576 287 701 196 752 209 870 117 903 152 918 140 1000 209 1000 500H0Z"/>
+<path fill="#fbf3e4" opacity=".48" d="M576 287L701 196 752 209 870 117 835 171 847 165 772 242 778 216 726 267 710 228 682 266 692 213ZM870 117L903 152 918 140 1000 209 928 170 944 197 900 166 913 193Z"/>
+<path fill="#191c23" opacity=".56" d="M0 347L96 283 206 344 284 273 368 331 398 306 424 321 546 212 561 222 583 188 650 254 674 244 747 312 812 277 896 299 1000 202 V500H0Z"/>
+<path fill="url(#hatch)" d="M0 347L96 283 206 344 284 273 368 331 398 306 424 321 546 212 561 222 583 188 650 254 674 244 747 312 812 277 896 299 1000 202 V500H0Z"/>
+<path fill="#10141a" opacity=".59" d="M0 398L144 324 280 395 396 365 478 380 551 346 639 380 811 349 998 279 1000 500H0Z"/>
+<path fill="#090d12" opacity=".72" d="M0 500V357L333 415 545 372 776 413 1000 338V500Z"/>
+<g fill="none" stroke="#fff" opacity=".21"><path d="M340 479L1000 370M415 500L1000 398M698 500L1000 453M12 164L716 30M-3 148L666 21"/></g>
+</svg>

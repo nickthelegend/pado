@@ -1,0 +1,27 @@
+node_modules/
+dist/
+codex/logs/
+.DS_Store
+._*
+.tmp/
+*.blend*
+
+server/data/
+
+target/
+keys/
+server/.env
+.anchor/
+test-ledger/
+
+.env
+.env.*
+!.env.example
+
+# Disposable Anchor regression validator logs
+.surfpool/logs/
+
+__pycache__/
+
+.vercel/
+.pado-fork-lock/

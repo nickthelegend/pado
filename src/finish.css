@@ -1,0 +1,734 @@
+/* Common interaction sizing, motion and numeric alignment. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  accent-color: var(--lime);
+  scrollbar-color: #48515a #101417;
+}
+::selection {
+  color: #091017;
+  background: #d1ff76;
+}
+:where(button, a, select, input, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+:where(button, a, select, summary) {
+  transition:
+    color 0.18s ease-out,
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    transform 0.18s var(--ease-out),
+    opacity 0.18s ease-out;
+}
+:where(button, a):active:not(:disabled) {
+  transform: scale(0.97);
+}
+button,
+select,
+input:not([type='checkbox']),
+summary,
+#home header .nav button,
+#shop9 button,
+#hud #hudleft button,
+#ticket button,
+#dialog button {
+  min-height: 44px;
+  min-width: 44px;
+}
+input {
+  caret-color: var(--lime);
+}
+a {
+  text-underline-offset: 4px;
+}
+#dialog:focus {
+  outline: none;
+}
+#dialog,
+.finish10,
+#body10,
+.content9 {
+  animation: arrive 0.21s var(--ease-out);
+}
+@keyframes arrive {
+  from {
+    opacity: 0.58;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+#dialog .close {
+  top: 10px;
+  right: 10px;
+  border-radius: 10px;
+}
+#dialog .close:hover,
+.info9 button:hover {
+  background: #ffffff12;
+}
+#dialog :is(progress, #volume10) {
+  width: 100%;
+  accent-color: var(--lime);
+}
+#dialog progress {
+  height: 7px;
+  margin: 0 0 16px;
+}
+#dialog .zone {
+  min-height: 44px;
+  align-items: center;
+}
+#dialog .zone:first-of-type b {
+  color: #bbecff;
+}
+#dialog .zone.Unplaced small {
+  display: none;
+}
+#dialog :is(.line, .total, .zone),
+#ticket,
+.live10,
+#hud {
+  font-variant-numeric: tabular-nums;
+}
+#dialog .settleDelta {
+  color: #d4e6f4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#dialog #scoreLines {
+  background: #08121ce8;
+  border-radius: 10px;
+  padding: 8px 15px;
+}
+#dialog #scoreLines .line {
+  gap: 16px;
+  padding: 6px 0;
+}
+#dialog #scoreLines .line span {
+  white-space: nowrap;
+}
+#dialog .finishInfo {
+  flex-wrap: wrap;
+}
+#dialog .finishInfo :is(button, a) {
+  padding: 0 8px;
+}
+#dialog .challengeTarget b {
+  white-space: nowrap;
+}
+#dialog summary {
+  line-height: 44px;
+}
+#dialog #link {
+  max-width: 100%;
+}
+#dialog #timeline {
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+#dialog #timeline li {
+  scroll-snap-align: start;
+}
+#shop9 .info9 button {
+  font-size: 18px;
+  vertical-align: middle;
+  border-radius: 9px;
+}
+#shop9 .tabs9 button[aria-pressed='true'] {
+  color: var(--lime);
+  background: #293239;
+}
+#shop9 .tabs9 button {
+  padding-inline: 14px;
+}
+#shop9 .caption9 b {
+  line-height: 1.45;
+}
+#shop9 .nav9 nav button {
+  min-width: 44px;
+}
+#shop9 .info9 {
+  min-height: 52px;
+}
+#shop9 .garage9 .stage9 {
+  background-color: #141d26;
+}
+#shop9 #status9:not(:empty),
+#shop9 #alert9:not(:empty) {
+  padding: 12px;
+  background: #172331;
+  border-radius: 10px;
+}
+#home .startGrid #rideNow {
+  height: 78px;
+  min-width: 306px;
+  font-size: 41px;
+  justify-content: space-between;
+  box-shadow: 0 9px 28px #0003;
+}
+#home .startGrid #rideNow:disabled {
+  min-width: 0;
+  font-size: 22px;
+  background: #131d27;
+  color: #dce5ef;
+  box-shadow: none;
+}
+#home .startGrid #practice:not([hidden]) {
+  background: var(--lime);
+  color: #101608;
+}
+#home .startGrid {
+  margin-top: 29px;
+}
+#home .drop > .wrap {
+  padding-block: 42px;
+}
+#preview10 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 60px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 25px;
+  padding: 9px 16px;
+  color: #e2ecf3;
+  text-decoration: none;
+  background: #08111ce8;
+  border: 1px solid #ffffff2e;
+  border-radius: 10px;
+}
+#preview10 b {
+  font: 800 23px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--lime);
+}
+#preview10 span {
+  font-size: 13px;
+  line-height: 1.45;
+}
+#preview10::after {
+  content: '↗';
+  margin-left: auto;
+  font-size: 20px;
+}
+#preview10:hover {
+  border-color: var(--lime);
+}
+#network10 {
+  min-height: 44px;
+  margin-top: 2px;
+  gap: 12px;
+  color: #c4d2df;
+}
+#network10 a,
+.live10 a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+#network10 #drop10 a {
+  color: inherit;
+  text-decoration: underline;
+}
+#home #advanced {
+  min-width: 88px;
+  font-size: 15px;
+  border-radius: 10px;
+}
+#advanced[aria-expanded='true'] {
+  color: var(--lime);
+  border-color: #bfff4670;
+}
+#ticket .switch button small {
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.83;
+  text-transform: lowercase;
+}
+#ticket .amount input,
+#ticket .amount select,
+#ticket .amount {
+  height: 46px;
+}
+#ticket input[type='range'] {
+  margin-block: 0;
+}
+#ticket label:has(input[type='checkbox']) {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#ticket input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+}
+#home #ticket {
+  border-radius: 14px;
+}
+#home .choose #selectors {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#hud #hudleft button {
+  background: #07111bd6;
+}
+#hud .touch > div {
+  display: flex;
+  gap: 5px;
+}
+#hud .touch button {
+  border: 1px solid #ffffff40;
+  background: #07111bd6;
+}
+#hud .touch button[data-key='Space'],
+#hud .touch button[data-key='KeyT'] {
+  font-size: 15px;
+  color: #111912;
+  background: var(--lime);
+}
+#hud .touch button[data-key='KeyT'] {
+  background: #f5faff;
+}
+#hud .touch button:active {
+  background: #6affd0;
+  color: #081314;
+}
+.skillCue,
+#overtake10 {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  background: #08111de8;
+  color: #fff;
+  font: 800 20px/1 var(--display);
+  letter-spacing: 0.025em;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #0003;
+  padding: 10px 16px;
+  pointer-events: none;
+  white-space: pre;
+  z-index: 2;
+  transition:
+    color 0.17s ease-out,
+    background-color 0.17s ease-out;
+}
+.skillCue.now {
+  background: var(--lime);
+  color: #0a151a;
+}
+#hud:has(#ticket:not([hidden])) .skillCue,
+#hud:has(#toast:not([hidden])) .skillCue {
+  visibility: hidden;
+}
+#overtake10 {
+  bottom: 28%;
+  color: var(--lime);
+  font-size: 28px;
+}
+@media (pointer: coarse), (max-width: 760px), (max-height: 520px) {
+  .skillCue {
+    bottom: max(92px, calc(76px + env(safe-area-inset-bottom)));
+    font-size: 17px;
+  }
+  #hud .touch button {
+    width: clamp(44px, 13.5vw, 68px);
+    height: 56px;
+  }
+  #hud .touch {
+    left: max(9px, env(safe-area-inset-left));
+    right: max(9px, env(safe-area-inset-right));
+  }
+}
+@media (max-width: 900px) {
+  #home header .nav {
+    gap: 6px;
+  }
+  #home header .nav button {
+    padding-inline: 4px;
+  }
+  #home .desk,
+  #home .lobby,
+  #home .bottom {
+    min-width: 0;
+  }
+  #home .courses {
+    flex-wrap: wrap;
+  }
+  #home :is(.courses, .bottom) > * {
+    max-width: 100%;
+  }
+  #home .nav button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  #home header .wrap {
+    grid-template-rows: 52px 46px;
+    height: 98px;
+  }
+  #home header .nav [title] {
+    justify-self: center;
+  }
+  #home header .nav button:not([title], #connectWallet) {
+    font-size: 12px;
+  }
+  #home .drop {
+    background-position: 71% center;
+  }
+  #home .drop > .wrap {
+    padding: 44px 0 18px;
+  }
+  #home .drop h1 {
+    max-width: 72%;
+    font-size: clamp(58px, 16vw, 78px);
+    text-wrap: balance;
+  }
+  #home .startGrid #rideNow {
+    height: 66px;
+    min-width: min(100%, 257px);
+    font-size: 34px;
+  }
+  #home .startGrid #rideNow:disabled {
+    font-size: 17px;
+    min-width: 0;
+  }
+  #preview10 {
+    width: 100%;
+    gap: 9px;
+    padding: 10px 12px;
+    margin-top: 22px;
+  }
+  #preview10 b {
+    font-size: 20px;
+    flex-shrink: 0;
+    max-width: 42%;
+  }
+  #preview10 span {
+    font-size: 12px;
+  }
+  #network10 {
+    font-size: 10px;
+    gap: 8px;
+  }
+  #network10 #drop10 {
+    min-width: 0;
+  }
+  #home:not(.advanced) .card {
+    height: clamp(220px, 60vw, 284px);
+  }
+  #home .bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: #0b0e11f5;
+    padding: 12px 0;
+  }
+  #home:not(.advanced) .bottom #start {
+    width: 100%;
+  }
+  #home .choose h1 {
+    font-size: 39px;
+  }
+  #home .choose #selectors {
+    width: 100%;
+  }
+  #hud #chart {
+    width: min(43vw, 168px);
+    right: 9px;
+  }
+  #hud #hudleft .row {
+    gap: 2px;
+  }
+  #hud #hudleft button {
+    min-width: 44px;
+  }
+  #hud .panel {
+    top: 18%;
+    max-width: 96vw;
+  }
+  #hud .panel :is(#stance, #remaining, #runScore) {
+    font-size: 25px;
+    padding-inline: 11px;
+  }
+  #hud #splitChip {
+    top: 23%;
+  }
+  #hud #scoreDelta {
+    top: 28%;
+  }
+  #shop9 .nav9 > div {
+    gap: 8px;
+  }
+  #shop9 .nav9 nav {
+    gap: 10px;
+    margin: 0 auto 0 0;
+  }
+  #shop9 .account9 {
+    padding: 0 8px;
+  }
+  #shop9 .tabs9 button {
+    padding-inline: 9px;
+  }
+  #shop9 .info9 {
+    letter-spacing: 0.35px;
+    font-size: 9px;
+  }
+  #shop9 .info9 small {
+    letter-spacing: 0.55px;
+    font-size: 9px;
+  }
+  #shop9 .section9 {
+    gap: 10px;
+  }
+  #shop9 .section9 span {
+    max-width: 53%;
+    text-align: right;
+  }
+  #dialog .finishInfo {
+    gap: 4px 12px;
+  }
+  #dialog .finishActions button {
+    font-size: 17px;
+    padding: 0 8px;
+  }
+  #dialog .challengeTarget {
+    line-height: 1.5;
+  }
+  #dialog .challengeTarget span {
+    display: block;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #hud .panel {
+    top: 38px;
+    scale: 1;
+    translate: 0;
+    font-size: 12px;
+    padding: 6px;
+  }
+  #hud .panel :is(#stance, #remaining, #runScore) {
+    font-size: 23px;
+    padding-inline: 13px;
+  }
+  #hud .panel.approach {
+    translate: 0;
+    opacity: 0.82;
+  }
+  #hud #splitChip {
+    top: 68px;
+  }
+  #hud #hudleft .metrics {
+    line-height: 1;
+  }
+  #hud #hudleft #speed {
+    font-size: 34px;
+  }
+  #hud .skillCue {
+    bottom: 21px;
+    font-size: 16px;
+    padding: 10px;
+  }
+  #hud .touch button {
+    width: 51px;
+    height: 50px;
+  }
+  #hud #chart {
+    width: 170px;
+  }
+  #hud #scoreDelta {
+    top: 92px;
+  }
+  #hud #feedback #toast {
+    max-width: 46vw;
+  }
+  #home .drop > .wrap {
+    padding-block: 25px;
+  }
+  #shop9 .nav9 > div {
+    height: 52px;
+  }
+  #shop9 .info9 {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  #shop9 .nav9 nav {
+    gap: 5px;
+  }
+  #shop9 .nav9 > div {
+    gap: 5px;
+  }
+  #shop9 .account9 {
+    max-width: 74px;
+  }
+  #hud .touch {
+    left: 6px;
+    right: 6px;
+  }
+  #hud .touch > div {
+    gap: 3px;
+  }
+  #home header .nav [title] {
+    justify-self: end;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+#dialog .provider.detected {
+  order: -1;
+}
+#dialog .provider:not(.detected) {
+  background: transparent;
+}
+#home #selectors button,
+#home .courses #sessions button {
+  min-width: 44px;
+  min-height: 44px;
+}
+#home #selectors > div {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+#home .choose {
+  flex-wrap: wrap;
+}
+#home #advanced {
+  margin-left: auto;
+}
+#home #ticket input#reduce {
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+}
+#home #ticket input#reduce:before {
+  content: '';
+  width: 19px;
+  height: 19px;
+  border-radius: 4px;
+  border: 1px solid #ffffff6e;
+  position: absolute;
+  inset: 12px;
+  background: #363f48;
+}
+#home #ticket input#reduce:checked:before {
+  content: '✓';
+  text-align: center;
+  color: #101603;
+  font-weight: bold;
+  background: var(--lime);
+}
+@media (max-width: 760px) {
+  #home .bottom {
+    position: static;
+  }
+  #home .choose {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+  }
+  #home .choose h1 {
+    font-size: 35px;
+  }
+  #home #advanced {
+    margin: 0 0 0 auto;
+    min-width: 75px;
+  }
+  #home .drop {
+    background-position: 78% center;
+  }
+  #home .courses #sessions {
+    flex: 1 1 100%;
+  }
+  #home .courses #route {
+    max-width: 100%;
+  }
+  #home #selectors > div,
+  #home #selectors button {
+    flex: 1 1 auto;
+  }
+  #home #selectors > div {
+    margin: 0;
+  }
+  #home #selectors .switch {
+    width: 100%;
+  }
+}
+
+/* Pro keeps order entry and the liquidation estimate together on a phone. */
+#ticket .ticketMore > summary {
+  display: none;
+}
+@media (max-width: 760px) {
+  #home #dock #ticket {
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.42;
+    overflow: visible;
+    touch-action: auto;
+  }
+  #ticket .ticketMore > summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 5px;
+    color: #dbe3ea;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  #ticket .ticketMore > summary::-webkit-details-marker { display: none; }
+  #ticket .ticketMore > summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin: 0 5px 4px auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  #ticket .ticketMore[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+  #ticket #riskCount { color: var(--lime); }
+  #home #ticket .switch { margin: 0 0 8px; }
+  #home #ticket #risk:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+  }
+  #home #ticket #risk .row { display: contents; }
+  #home #ticket #risk #margin { grid-row: 1; grid-column: 2; }
+  #home #ticket #risk #level { grid-row: 1; grid-column: 1; }
+  #home #ticket #lev { grid-column: 1 / -1; }
+  #home #ticket :is(#amount,#tp,#sl) { font-size: 16px; min-width: 0; }
+  #home #ticket :is(#tp,#sl)::placeholder { color: #adb8c3; }
+  #home #ticket #available, #home #ticket #hint { font-size: 12px; color: #b7c2ce; }
+  #home #ticket #preview { margin-top: 0 !important; padding: 8px 0; border-top: 1px solid var(--line); }
+  #home #ticket #preview .row { flex-wrap: wrap; }
+  #home #ticket #preview b { margin-left: auto; }
+  #home #ticket #place { min-height: 48px; margin: 0 0 6px; }
+  #home #ticket #hint { margin-bottom: 12px; }
+  #home #ticket .ticketMore:last-child { margin-bottom: -6px; }
+}

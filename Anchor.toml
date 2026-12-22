@@ -1,0 +1,39 @@
+[programs.localnet]
+pado_arena = "H381eRdi3eDgzZMCaUfCwahswDPw8FZ1LG3rMpRz4ye6"
+
+[provider]
+cluster = "Localnet"
+wallet = "keys/admin.json"
+
+[scripts]
+test = "PADO_CLUSTER=localnet node chain/test-v8.mjs"
+
+[test]
+upgradeable = true
+
+[test.validator]
+url = "https://api.devnet.solana.com"
+bind_address = "127.0.0.1"
+rpc_port = 8899
+faucet_port = 5189
+ledger = "keys/test-ledger"
+
+[programs.devnet]
+pado_arena = "H381eRdi3eDgzZMCaUfCwahswDPw8FZ1LG3rMpRz4ye6"
+
+[[test.validator.clone]]
+address = "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE"
+
+[[test.validator.clone]]
+address = "4cSM2e6rvbGQUFiJbqytoVMi5GgghSMr8LwVrT9VPSPo"
+
+[[test.validator.clone]]
+address = "42amVS4KgzR9rA28tkVYqVXjq9Qa8dcZQMbH5EYFX6XC"
+
+[[test.validator.account]]
+address = "11111111111111111111111111111112"
+filename = "qa/v8/sol-low.json"
+
+[[test.validator.account]]
+address = "11111111111111111111111111111113"
+filename = "qa/v8/sol-high.json"

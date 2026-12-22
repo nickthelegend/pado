@@ -1,0 +1,36 @@
+.quote14 {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 3;
+  pointer-events: none;
+  text-align: center;
+  background: #09131fe8;
+  color: #fff;
+  padding: 6px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+  font:
+    750 clamp(12px, 1.06vw, 17px)/1.35 'Fira Sans',
+    sans-serif;
+  box-shadow: 0 2px 9px #06131c30;
+  border: 1px solid #fff4;
+  font-variant-numeric: tabular-nums;
+}
+.quote14 b {
+  display: block;
+  font-size: 1.08em;
+}
+.quote14::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #09131fe8;
+}
+.noHud .quote14,
+body:has(.finish10, .finish) .quote14,
+body:has(#home:not([hidden])) .quote14 {
+  display: none;
+}

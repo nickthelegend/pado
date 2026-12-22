@@ -1,0 +1,33 @@
+[package]
+name = "pado_arena"
+version = "8.0.0"
+edition = "2021"
+rust-version = "1.89"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "pado_arena"
+
+[features]
+default = ["no-idl", "no-log-ix-name"]
+legacy-tests = []
+local-snapshots = []
+local-er = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+ephemeral-rollups-sdk = { version = "=0.18.0", features = ["anchor-compat", "vrf", "crank", "access-control"] }
+solana-security-txt = "1.1.3"
+bytemuck = { version = "1.20", features = ["derive", "min_const_generics"] }
+anchor-lang = { version = "=0.32.1", features = ["init-if-needed"] }
+anchor-spl = { version = "=0.32.1", default-features = false, features = ["associated_token", "token", "token_2022", "token_2022_extensions"] }
+pyth-solana-receiver-sdk = "=1.1.0"
+solana-instructions-sysvar = "2"
+solana-sdk-ids = "2"
+
+[lints.rust]
+unexpected_cfgs = { level = "allow" }

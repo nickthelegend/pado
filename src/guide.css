@@ -1,0 +1,95 @@
+dialog.walk14 {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(440px, calc(100vw - 32px));
+  max-height: 92dvh;
+  box-sizing: border-box;
+  color: #10161d;
+  background: #fff;
+  border: 0;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 84px #03121b66;
+  text-align: left;
+  text-transform: none;
+}
+.walk14::backdrop {
+  background: #01081299;
+  backdrop-filter: blur(5px);
+}
+.walk14 div,
+.walk14 section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.walk14 span {
+  font: 800 11px 'Fira Sans';
+  letter-spacing: 0.3px;
+  color: #566574;
+}
+dialog.walk14 button {
+  background: none;
+  border: 0;
+  color: #3d4956;
+  padding: 8px;
+  font: 700 14px 'Fira Sans';
+  text-transform: none;
+  cursor: pointer;
+}
+.walk14 section {
+  justify-content: center;
+  gap: 14px;
+  min-height: 117px;
+  background: #f0f4f6;
+  border-radius: 13px;
+  margin: 18px 0 20px;
+}
+.walk14 section :is(b, i) {
+  font: 800 clamp(22px, 6vw, 35px)/1 'Barlow Semi Condensed';
+  color: #008153;
+}
+.walk14 section b:last-child {
+  color: #c52342;
+}
+.walk14 section i {
+  color: #1b2a38;
+}
+.walk14 section:has(i) b:first-child {
+  color: #c52342;
+}
+.walk14 section:has(i) b:last-child {
+  color: #008153;
+}
+dialog.walk14 h2 {
+  font: 750 clamp(21px, 5.9vw, 26px)/1.24 'Fira Sans';
+  letter-spacing: -0.75px;
+  color: inherit;
+  text-transform: none;
+  margin: 0 0 24px;
+}
+dialog.walk14 .continue14 {
+  width: 100%;
+  background: #10161d;
+  color: white;
+  padding: 16px;
+  border-radius: 11px;
+  font-size: 17px;
+}
+.summary14 {
+  color: #fff;
+  font: 700 clamp(15px, 2vw, 21px)/1.35 'Fira Sans';
+  text-transform: none;
+  letter-spacing: -0.4px;
+  margin: 0 auto 14px;
+  max-width: 50em;
+}
+.finish .summary14 {
+  background: #07101eef;
+  color: #fff;
+  border-left: 3px solid var(--lime);
+  border-radius: 4px;
+  padding: 10px 14px;
+  text-align: left;
+}

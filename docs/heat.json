@@ -1,0 +1,65 @@
+{
+  "program": "H381eRdi3eDgzZMCaUfCwahswDPw8FZ1LG3rMpRz4ye6",
+  "heat": "A52B3pE3212aBfx1dtzxhsFuSWUegs7TA6NGbQ2o8orF",
+  "cluster": "Solana devnet + MagicBlock devnet-tee",
+  "botCount": 8,
+  "inputTicks": 8382,
+  "batches": 3857,
+  "gateTicks": 83,
+  "latencyDefinition": "Browser sendER call to confirmed or finalized signature status, in ms. Batch formation excluded. Input latency starts at first sampled word.",
+  "gateLatencyMs": {
+    "count": 83,
+    "p50": 99.6,
+    "p95": 152.6,
+    "p99": 163
+  },
+  "gateInputMs": {
+    "count": 83,
+    "p50": 188.5,
+    "p95": 238.4,
+    "p99": 250.4
+  },
+  "vrf": {
+    "roll": "HTxQacikqXqwqhGo62TSheqFazPJRVQ2Z6WgFSr1zRBU",
+    "heat": "A52B3pE3212aBfx1dtzxhsFuSWUegs7TA6NGbQ2o8orF",
+    "started": 1797860571,
+    "callback": "yMnmHNEdwpy7pcyj1QcrnHAvhcF8aMMf2FH9J62ZwEGBwW5A1fY8FRcMRiCgVHt13CHtGFW3mShf67rzrJ7veSW",
+    "slot": 535521222,
+    "request": "5y9zc3MNRPXKCaq56yzd259YM49RnN9BbfoYvD65RVYVTQNkkjnBXEua9XAJvU3aX9UQuKvfHUR2fJzX8Z97euh1",
+    "startSignature": "JhmxfkwL4Ty8mqvDfiz7PpoVgtYvGqCN3XsMUnH3o2bqCMpyd44RoypuF8VoZuDoAiJfpLJPKSsGw6vjNML3LAM"
+  },
+  "explorer": [
+    {
+      "label": "Heat delegation",
+      "url": "https://explorer.solana.com/tx/2muA4SUcDGq3FAcycdSm6cQEqyjMfndGuEwMpLvKQXnukcRc68WzmoE7uT4bQSJtbZUDY9HpuURZSYoTrnEUn8LX?cluster=devnet"
+    },
+    {
+      "label": "Gasless gate",
+      "url": "https://explorer.solana.com/tx/64hzJpnd4KRL3GssZxcdRzyoec4sPytTRQgJejB1KcgHv9ZBTwrf5tRGcMZnr7hdKEd7VKhciwxnguYFE7jmHiD8?cluster=custom&customUrl=https%3A%2F%2Fdevnet-tee.magicblock.app"
+    },
+    {
+      "label": "VRF callback",
+      "url": "https://explorer.solana.com/tx/yMnmHNEdwpy7pcyj1QcrnHAvhcF8aMMf2FH9J62ZwEGBwW5A1fY8FRcMRiCgVHt13CHtGFW3mShf67rzrJ7veSW?cluster=devnet"
+    },
+    {
+      "label": "Five-second candle",
+      "url": "https://explorer.solana.com/tx/5KD8TdVePSTGZCE3Pbajc2AL3rqz4MkhaFPdhp8dXog1S8v4KJiMxK934xUjVWp1nUWoRdMHtPhsGstdeU9pSUhJ?cluster=custom&customUrl=https%3A%2F%2Fdevnet-tee.magicblock.app"
+    },
+    {
+      "label": "Private position",
+      "url": "https://explorer.solana.com/tx/2iiKBcLt9ecukJb6ter6R7ejngFExT7A1V5yLUoxCD1ZxoL1eVa4YJWoMWdUsURMJ16adnQhRNuGa4A8y53jBsVs?cluster=custom&customUrl=https%3A%2F%2Fdevnet-tee.magicblock.app"
+    },
+    {
+      "label": "Program crash",
+      "url": "https://explorer.solana.com/tx/2VJAtgyXVoWYKYPJoFR5bNtyNisS1JgVz8h22vBx9tF4AAjc3fMSY9ynKyQBUN5JiJwXMYdktJmjR6JQqt4byKzK?cluster=custom&customUrl=https%3A%2F%2Fdevnet-tee.magicblock.app"
+    },
+    {
+      "label": "Commit + undelegate",
+      "url": "https://explorer.solana.com/tx/5dM8FSAPGNhq9auoJViP2NjiDDL6292B5RXXXeCLbKzmCF3HdvDWseTnTsoRcHT9YypbiJaZPrAiXmXzt88NwJKs?cluster=custom&customUrl=https%3A%2F%2Fdevnet-tee.magicblock.app"
+    },
+    {
+      "label": "Magic Action payout",
+      "url": "https://explorer.solana.com/tx/5ZNPFtDoyVHBwm5d5xcGcPo6ySnkwA4wXp1yYUXNGS9XfQUJy1RE6JS5mHgw5r9c5qjdCRsvyLuAbfswxiY1pNGx?cluster=devnet"
+    }
+  ]
+}
